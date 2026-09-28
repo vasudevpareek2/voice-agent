@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thrillophilia AI Travel Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Thrillophilia AI Travel Assistant</h1>
+            <p class="subtitle">Voice-powered travel enquiry system</p>
+        </header>
+
+        <main>
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <button id="startCallBtn" class="btn btn-primary">
+                    <span class="btn-icon">📞</span>
+                    Start Call
+                </button>
+                <button id="endCallBtn" class="btn btn-danger" disabled>
+                    <span class="btn-icon">📵</span>
+                    End Call
+                </button>
+            </section>
+
+            <!-- Status Indicator -->
+            <section class="status-panel">
+                <div class="status-indicator">
+                    <div id="statusDot" class="status-dot"></div>
+                    <span id="statusText">Idle</span>
+                </div>
+                <div class="connection-status">
+                    <span id="connectionStatus">Disconnected</span>
+                </div>
+            </section>
+
+            <!-- Conversation Panel -->
+            <section class="conversation-panel">
+                <h2>Conversation</h2>
+                <div id="conversationContainer" class="conversation-container">
+                    <div class="conversation-placeholder">
+                        Click "Start Call" to begin the conversation
+                    </div>
+                </div>
+                <div class="text-input-container">
+                    <input type="text" id="textInput" placeholder="Type your response here or use voice" />
+                    <button id="sendTextBtn" class="btn btn-primary">Send</button>
+                </div>
+                <div class="push-to-speak-container">
+                    <button id="pushToSpeakBtn" class="btn btn-secondary" disabled>
+                        <span class="btn-icon">🎤</span>
+                        Push to Speak
+                    </button>
+                </div>
+                <div class="voice-selector-container">
+                    <label for="voiceSelect">AI Voice:</label>
+                    <select id="voiceSelect">
+                        <option value="">Loading voices...</option>
+                    </select>
+                </div>
+                <div class="voice-status" id="voiceStatus">
+                    <span id="voiceStatusText">Voice: Inactive</span>
+                </div>
+            </section>
+
+            <!-- Travel Requirements Panel -->
+            <section class="requirements-panel">
+                <h2>Travel Requirements</h2>
+                <div class="requirements-grid">
+                    <div class="requirement-item">
+                        <span class="requirement-label">Destination:</span>
+                        <span id="req-destination" class="requirement-value pending">Pending</span>
+                    </div>
+                    <div class="requirement-item">
+                        <span class="requirement-label">Travel dates:</span>
+                        <span id="req-travel_dates" class="requirement-value pending">Pending</span>
+                    </div>
+                    <div class="requirement-item">
+                        <span class="requirement-label">Travellers:</span>
+                        <span id="req-travellers" class="requirement-value pending">Pending</span>
+                    </div>
+                    <div class="requirement-item">
+                        <span class="requirement-label">Budget:</span>
+                        <span id="req-budget" class="requirement-value pending">Pending</span>
+                    </div>
+                    <div class="requirement-item">
+                        <span class="requirement-label">Trip type:</span>
+                        <span id="req-trip_type" class="requirement-value pending">Pending</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Panel -->
+            <section id="errorPanel" class="error-panel hidden">
+                <div class="error-message">
+                    <span class="error-icon">⚠️</span>
+                    <span id="errorText"></span>
+                </div>
+                <button id="dismissErrorBtn" class="btn btn-secondary">Dismiss</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>Thrillophilia AI Voice Agent - Phase 1 POC</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

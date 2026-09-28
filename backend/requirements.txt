@@ -1,0 +1,41 @@
+# Web Framework
+fastapi
+uvicorn[standard]
+websockets
+python-multipart
+
+# Build dependencies
+setuptools
+wheel
+
+# Audio Processing
+soundfile
+numpy
+
+# Speech-to-Text (Whisper)
+openai-whisper
+torch
+torchaudio
+
+# Windows-specific fix for PyTorch
+# If you encounter DLL errors, install Visual C++ Redistributable:
+# https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+# LLM (Qwen3)
+transformers
+accelerate
+
+# Note: bitsandbytes removed due to Windows compatibility issues
+# The LLM will run without quantization on Windows (slower but functional)
+
+# Configuration
+python-dotenv
+pydantic
+pydantic-settings
+
+# System utilities
+psutil
+
+# Testing
+pytest
+pytest-asyncio
