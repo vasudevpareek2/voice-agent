@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thrillophilia AI Travel Assistant</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <div class="container">
@@ -60,6 +60,7 @@
                     <select id="voiceSelect">
                         <option value="">Loading voices...</option>
                     </select>
+                    <button id="refreshVoicesBtn" class="btn btn-small">Refresh</button>
                 </div>
                 <div class="voice-status" id="voiceStatus">
                     <span id="voiceStatusText">Voice: Inactive</span>
@@ -108,6 +109,6 @@
         </footer>
     </div>
 
-    <script src="app.js"></script>
+    <script src="/static/app.js"></script>
 </body>
 </html>

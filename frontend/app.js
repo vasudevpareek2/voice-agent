@@ -25,6 +25,7 @@ class VoiceAgentClient {
         this.sendTextBtn = document.getElementById('sendTextBtn');
         this.pushToSpeakBtn = document.getElementById('pushToSpeakBtn');
         this.voiceSelect = document.getElementById('voiceSelect');
+        this.refreshVoicesBtn = document.getElementById('refreshVoicesBtn');
         this.voiceStatus = document.getElementById('voiceStatus');
         this.voiceStatusText = document.getElementById('voiceStatusText');
         this.selectedVoice = null;
@@ -43,26 +44,49 @@ class VoiceAgentClient {
         });
         this.pushToSpeakBtn.addEventListener('click', () => this.handlePushToSpeak());
         this.voiceSelect.addEventListener('change', () => this.handleVoiceChange());
+        this.refreshVoicesBtn.addEventListener('click', () => this.loadVoices());
         
-        // Load available voices
+        // Load available voices (simple version)
         this.loadVoices();
     }
     
     loadVoices() {
-        const voices = window.speechSynthesis.getVoices();
+        console.log('Loading voices...');
+        this.voiceSelect.innerHTML = '<option value="">Loading voices...</option>';
         
-        if (voices.length === 0) {
-            // Voices might not be loaded yet, wait for event
-            window.speechSynthesis.onvoiceschanged = () => {
-                this.populateVoiceList();
-            };
+        // Simple approach - just try once and set up event
+        const voices = window.speechSynthesis.getVoices();
+        console.log(`Found ${voices.length} voices`);
+        
+        if (voices.length > 0) {
+            this.populateVoiceList(voices);
         } else {
-            this.populateVoiceList();
+            // Set up the voiceschanged event
+            window.speechSynthesis.onvoiceschanged = () => {
+                console.log('Voices changed event fired');
+                const updatedVoices = window.speechSynthesis.getVoices();
+                if (updatedVoices.length > 0) {
+                    this.populateVoiceList(updatedVoices);
+                }
+            };
+            
+            // Fallback after delay
+            setTimeout(() => {
+                const delayedVoices = window.speechSynthesis.getVoices();
+                if (delayedVoices.length > 0) {
+                    this.populateVoiceList(delayedVoices);
+                } else {
+                    this.voiceSelect.innerHTML = '<option value="">Default Voice</option>';
+                }
+            }, 2000);
         }
     }
     
-    populateVoiceList() {
-        const voices = window.speechSynthesis.getVoices();
+    populateVoiceList(voices) {
+        if (!voices) {
+            voices = window.speechSynthesis.getVoices();
+        }
+        
         this.voiceSelect.innerHTML = '';
         
         // Add default option

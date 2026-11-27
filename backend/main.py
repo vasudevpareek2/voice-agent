@@ -1,4 +1,5 @@
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -42,7 +43,11 @@ if frontend_path.exists():
 
 @app.get("/")
 async def root():
-    """Root endpoint"""
+    """Root endpoint - serve frontend"""
+    from fastapi.responses import FileResponse
+    index_path = Path(__file__).parent.parent / "frontend" / "index.html"
+    if index_path.exists():
+        return FileResponse(index_path)
     return {
         "message": "Thrillophilia AI Voice Agent",
         "status": "running",
@@ -88,7 +93,7 @@ def main():
         "backend.main:app",
         host=config.HOST,
         port=config.PORT,
-        reload=True,  # Enable hot reload for development
+        reload=os.getenv("RELOAD", "true").lower() == "true",  # hot reload for local dev
         log_level="info"
     )
 

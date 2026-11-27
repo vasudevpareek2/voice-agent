@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: thrillophilia-voice-agent
+    runtime: python
+    # Whisper + Qwen LLM + TTS need more than the free tier's 512MB
+    plan: standard
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && python main.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      - key: RELOAD
+        value: "false"
+      - key: HOST
+        value: 0.0.0.0
+      # PORT is injected automatically by Render
+      - key: STT_MODEL
+        value: base
+      - key: LLM_MODEL
+        value: Qwen/Qwen2.5-1.5B-Instruct
+      - key: LLM_MAX_TOKENS
+        value: "512"
+      - key: LLM_TEMPERATURE
+        value: "0.7"
+      - key: TTS_MODEL
+        value: Qwen/Qwen2-Audio
+      # Add these in the Render dashboard if you use an external LLM API:
+      # - key: LLM_BASE_URL
+      #   sync: false
+      # - key: LLM_API_KEY
+      #   sync: false
